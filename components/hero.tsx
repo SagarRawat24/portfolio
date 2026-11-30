@@ -9,7 +9,7 @@ import {
   IconBrandLinkedin,
   IconBrandX,
 } from "@tabler/icons-react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SocialsWithHoverCard } from "./socialhovercards";
 import { Mascot } from "page-mascot";
@@ -67,7 +67,6 @@ const blogs = [
     title: "Streamlining Kubernetes secrets with external secret operator",
     link: "https://sagarrawatt.hashnode.dev/streamlining-kubernetes-secrets-externalsecret-operator?utm_source=hashnode&utm_medium=feed",
   },
-  
 ];
 
 const buttonClassName =
@@ -81,12 +80,14 @@ const actionButtonBase =
   "text-[13px] font-medium whitespace-nowrap cursor-pointer " +
   "shadow-[0_3px_10px_rgb(0,0,0,0.2)] inset-shadow-sm duration-200";
 
-const container = {
+// FIX 1: annotate with `Variants` so `ease` is checked as a cubic-bezier
+// tuple instead of being widened to `number[]`.
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1 } },
 };
 
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, filter: "blur(14px)", y: 14 },
   show: {
     opacity: 1,
@@ -95,8 +96,6 @@ const item = {
     transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-
 
 // Same divider everywhere, so vertical rhythm is consistent on every screen size.
 function Divider() {
@@ -113,8 +112,9 @@ function Divider() {
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <motion.div variants={item} className="h-fit w-fit">
+      {/* FIX 2: removed `variant={item}` (CornerFrame's `variant` is a style
+          selector: "light" | "default" | "accent", not a motion variants object) */}
       <CornerFrame
-        variant={item}
         size="sm"
         className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg dark:bg-[#0A0A0A]"
         cornerClassName="border-black dark:border-white/50"
@@ -145,11 +145,7 @@ const handleMail = () => {
   }
 };
 
-
-
 export default function Hero() {
-
-
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({ namespace: "30min" });
@@ -160,7 +156,6 @@ export default function Hero() {
       });
     })();
   }, []);
-
 
   const [copied, setCopied] = useState(false);
 
@@ -182,8 +177,6 @@ export default function Hero() {
   }
 
   const activeSocial = SOCIALS.find((s) => s.id === hoveredId) ?? null;
-
-
 
   return (
     <>
@@ -318,7 +311,6 @@ export default function Hero() {
           />
 
           {/* project 2 */}
-
           <ProjectCard
             image="/pii-readactt.png"
             name="EventDriven-Pii-Redaction-AWS-project"
@@ -334,7 +326,6 @@ export default function Hero() {
               { name: "AWS Lambda", icon: <TbLambda /> },
             ]}
           />
-
 
           {/* project 3 */}
           <ProjectCard
@@ -372,15 +363,10 @@ export default function Hero() {
         <Divider />
 
         {/* Blogs */}
-
-        <Blogs blogs={blogs} variants={item} />
+        {/* FIX 3: removed `variants={item}`; Blogs only accepts `blogs` and `heading` */}
+        <Blogs blogs={blogs} />
 
         <Divider />
-
-
-
-
-
 
         {/* Social hover card (mouse only, follows the cursor) */}
         <SocialsWithHoverCard
