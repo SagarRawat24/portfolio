@@ -119,7 +119,7 @@ export default function Skills() {
     >
       <motion.div variants={item} className="h-fit w-fit">
         <CornerFrame
-          variant={item}
+          
           size="sm"
           className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg dark:bg-[#0A0A0A] sm:mb-10 mb-4"
           cornerClassName="border-black dark:border-white/50"
