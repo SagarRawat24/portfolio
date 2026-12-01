@@ -17,9 +17,6 @@ export default function Navbar() {
     const [open, setOpen] = useState(false);
     const pathname = usePathname();
 
-    // Close on route change
-    useEffect(() => setOpen(false), [pathname]);
-
     // Lock body scroll + close on Escape while open
     useEffect(() => {
         if (!open) return;
@@ -43,7 +40,7 @@ export default function Navbar() {
     return (
         <>
             <header className="sticky top-0 z-50 h-16 w-full bg-background/80 backdrop-blur-lg">
-                <div className="mx-auto flex h-full max-w-2xl items-center justify-between px-5 sm:px-8">
+                <div className="mx-auto flex h-full max-w-2xl items-center justify-between px-4 sm:px-6">
                     <Link href="/" className="shrink-0">
                         <img
                             src="/Lightban.png"
@@ -75,7 +72,7 @@ export default function Navbar() {
                             onClick={() => setOpen(true)}
                             aria-label="Open menu"
                             aria-expanded={open}
-                            className="rounded-md p-1.5 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 sm:hidden"
+                            className="-mr-1.5 rounded-md p-1.5 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 sm:hidden"
                         >
                             <Menu className="size-5" />
                         </button>
@@ -83,7 +80,8 @@ export default function Navbar() {
                 </div>
             </header>
 
-            {/* Drawer lives OUTSIDE <header> on purpose (see note below) */}
+            {/* Drawer lives OUTSIDE <header> so the header's backdrop-blur
+                doesn't become the containing block for these fixed elements */}
             <AnimatePresence>
                 {open && (
                     <>
@@ -122,6 +120,7 @@ export default function Navbar() {
                                     <Link
                                         key={l.href}
                                         href={l.href}
+                                        onClick={() => setOpen(false)}
                                         className={`border-b py-4 text-base ${linkClass(l.href)}`}
                                     >
                                         {l.label}

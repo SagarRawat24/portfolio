@@ -33,7 +33,7 @@ export default function Blogs({ blogs, heading = "Blogs" }: BlogSectionProps) {
         <CornerFrame
       
           size="sm"
-          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg dark:bg-[#0A0A0A] sm:mb-10 mb-7 sm:mx-7 mx-7"
+          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A] sm:mb-10 mb-7 sm:mx-7 mx-7"
           cornerClassName="border-black dark:border-white/50"
         >
           Blogs

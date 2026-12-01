@@ -1,35 +1,22 @@
+"use client";
+
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import { SunMediumIcon } from "./ui/sun-medium";
 import { MoonIcon } from "./ui/moon";
 
 export default function DarkMode() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="
-        p-2 rounded-sm
-        hover:bg-zinc-200
-        dark:hover:bg-white/10
-        transition-all duration-300"
-
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="rounded-sm p-2 transition-all duration-300 hover:bg-zinc-200 dark:hover:bg-white/10"
       aria-label="Toggle theme"
     >
-      {theme === "dark" ? (
-        <SunMediumIcon size={16} className=" dark:text-white" />
-      ) : (
-        <MoonIcon size={16} className=" text-black/60" />
-      )}
+      {/* Light mode shows the moon, dark mode shows the sun */}
+      <MoonIcon size={16} className="text-black/60 dark:hidden" />
+      <SunMediumIcon size={16} className="hidden text-white dark:block" />
     </button>
   );
 }

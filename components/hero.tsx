@@ -116,7 +116,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
           selector: "light" | "default" | "accent", not a motion variants object) */}
       <CornerFrame
         size="sm"
-        className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg dark:bg-[#0A0A0A]"
+        className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A]"
         cornerClassName="border-black dark:border-white/50"
       >
         {children}

@@ -27,12 +27,10 @@ export default function Footer() {
 
   return (
     <footer
-      className={
-        " relative w-full  border-neutral-200 dark:border-white/10 " +
-        "bg-white dark:bg-neutral-950 ml-5" 
+      className={"relative w-full border-t border-neutral-200 bg-white dark:border-white/10 dark:bg-neutral-950"
       }
     >
-      <div className="  max-w-2xl mx-auto flex  flex-col gap-4 px-6 sm:py-10 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-2xl flex-col gap-4 px-8 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-10">
         {/* Left: copy */}
         <div className="font-mono text-sm leading-relaxed">
           <p className="text-neutral-900 dark:text-neutral-100">© {year} Sagar Rawat</p>
