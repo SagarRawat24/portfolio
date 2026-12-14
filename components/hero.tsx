@@ -9,7 +9,7 @@ import {
   IconBrandLinkedin,
   IconBrandX,
 } from "@tabler/icons-react";
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SocialsWithHoverCard } from "./socialhovercards";
 import { Mascot } from "page-mascot";
@@ -96,6 +96,21 @@ const item: Variants = {
     transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
   },
 };
+
+function ScrollReveal({ children }: { children: React.ReactNode }) {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: reducedMotion ? 0 : 1.2, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 // Same divider everywhere, so vertical rhythm is consistent on every screen size.
 function Divider() {
@@ -185,15 +200,16 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="mx-auto mt-5 min-h-screen w-full max-w-2xl px-4  sm:px-6"
+        className="mx-auto  min-h-screen w-full max-w-2xl px-4  sm:px-6"
       >
         {/* Profile */}
         <motion.div variants={item} className="flex items-start gap-1 sm:gap-3">
           <div className="shrink-0">
             <Mascot
-              directions="/mascot/beard-directions.webp"
-              reactions="/mascot/beard-reactions.webp"
+              directions="/mascots/sagar-directions.webp"
+              reactions="/mascots/sagar-reactions.webp"
               size={100}
+              label="Sagar's interactive mascot"
             />
           </div>
 
@@ -294,7 +310,7 @@ export default function Hero() {
         <SectionTitle>Project</SectionTitle>
 
         <motion.div variants={item} className="grid gap-3 py-4">
-          <ProjectCard
+          <ScrollReveal><ProjectCard
             image="/chatapp.png"
             name="Twin"
             description="Scalable real-time chat app with Socket.IO, Redis pub/sub and PostgreSQL."
@@ -308,10 +324,10 @@ export default function Hero() {
               { name: "Socket.IO", icon: <TbBrandSocketIo /> },
               { name: "Redis", icon: <SiRedis /> },
             ]}
-          />
+          /></ScrollReveal>
 
           {/* project 2 */}
-          <ProjectCard
+          <ScrollReveal><ProjectCard
             image="/pii-readactt.png"
             name="EventDriven-Pii-Redaction-AWS-project"
             description="Event-driven PII redaction pipeline on AWS using S3 triggers and Lambda."
@@ -325,10 +341,10 @@ export default function Hero() {
               { name: "AWS S3", icon: <TbBucket /> },
               { name: "AWS Lambda", icon: <TbLambda /> },
             ]}
-          />
+          /></ScrollReveal>
 
           {/* project 3 */}
-          <ProjectCard
+          <ScrollReveal><ProjectCard
             image="/terraform.png"
             name="Provisioning infrastructure using terraform"
             description="Implement resilent & scalable 2 teir infrastructure for application in AWS using Terraform."
@@ -338,7 +354,7 @@ export default function Hero() {
               { name: "Aws", icon: <RiNextjsFill /> },
               { name: "Terraform", icon: <SiTerraform /> },
             ]}
-          />
+          /></ScrollReveal>
         </motion.div>
 
         {/* A link styled as a button (no <button> nested inside <a>) */}
@@ -358,13 +374,13 @@ export default function Hero() {
         <Divider />
 
         {/* Skills */}
-        <Skills />
+        <ScrollReveal><Skills /></ScrollReveal>
 
         <Divider />
 
         {/* Blogs */}
         {/* FIX 3: removed `variants={item}`; Blogs only accepts `blogs` and `heading` */}
-        <Blogs blogs={blogs} />
+        <ScrollReveal><Blogs blogs={blogs} /></ScrollReveal>
 
         <Divider />
 
