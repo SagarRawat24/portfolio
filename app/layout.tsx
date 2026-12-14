@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import Providers from "./provider";
+import Snowfall from "@/components/snowfall";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip"
 const grotesk = Hanken_Grotesk({
@@ -23,6 +24,7 @@ export default function RootLayout({
     >
       <body>
         <Providers>
+          <Snowfall />
           <TooltipProvider>
           {children}
           </TooltipProvider>
