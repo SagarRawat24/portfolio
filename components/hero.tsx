@@ -345,7 +345,7 @@ export default function Hero() {
 
           {/* project 3 */}
           <ScrollReveal><ProjectCard
-            image="/terraform.png"
+            image="/terraform-architecture-black.png"
             name="Provisioning infrastructure using terraform"
             description="Implement resilent & scalable 2 teir infrastructure for application in AWS using Terraform."
             githubLink="https://github.com/SagarRawat24/provisioning-2teir-infrastucture"

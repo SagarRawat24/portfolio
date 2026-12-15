@@ -23,11 +23,20 @@ async function handle(command: "GET" | "INCR") {
   try {
     return Response.json({ views: await redisCommand(command) }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    console.error(
-      "View counter unavailable:",
-      error instanceof Error ? error.message : "Unknown Redis error"
+    const message = error instanceof Error ? error.message : "Unknown Redis error";
+    const code = message === "Redis is not configured"
+      ? "REDIS_NOT_CONFIGURED"
+      : /status (401|403)/.test(message)
+        ? "REDIS_AUTH_FAILED"
+        : message.includes("Redis command failed")
+          ? "REDIS_COMMAND_FAILED"
+          : "REDIS_REQUEST_FAILED";
+
+    console.error("View counter unavailable:", { code, message });
+    return Response.json(
+      { error: "View count unavailable", code },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
     );
-    return Response.json({ error: "View count unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 }
 

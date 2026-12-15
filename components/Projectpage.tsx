@@ -85,7 +85,7 @@ export default function ProjectPage() {
 
         <motion.div variants={item}>
           <ProjectCard
-            image="/terraform.png"
+            image="/terraform-architecture-black.png"
             name="2-Tier Infrastructure with Terraform"
             description="Resilient Multi-teir infrastructure  on AWS, provisioned with Terraform."
             githubLink="https://github.com/SagarRawat24/provisioning-2teir-infrastucture"

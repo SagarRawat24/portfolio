@@ -12,7 +12,10 @@ function loadViews() {
     try { counted = sessionStorage.getItem(SESSION_KEY) === "1"; } catch { /* storage may be unavailable */ }
     pending = fetch("/api/views", { method: counted ? "GET" : "POST", cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) throw new Error("View count unavailable");
+        if (!response.ok) {
+          const failure = await response.json().catch(() => null) as { code?: string } | null;
+          throw new Error(`View count unavailable (${failure?.code ?? response.status})`);
+        }
         const data = await response.json();
         if (!Number.isSafeInteger(data.views) || data.views < 0) throw new Error("Invalid view count");
         if (!counted) {
@@ -32,7 +35,10 @@ export default function ViewCounter() {
   useEffect(() => {
     let active = true;
     loadViews().then((value) => { if (active) setViews(value); })
-      .catch(() => { if (active) setFailed(true); });
+      .catch((error) => {
+        console.error("View counter:", error);
+        if (active) setFailed(true);
+      });
     return () => { active = false; };
   }, []);
 
