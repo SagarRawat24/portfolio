@@ -117,8 +117,8 @@ function Divider() {
   return (
     <motion.div
       variants={item}
-      className="my-10 h-px w-full bg-gradient-to-r from-transparent via-neutral-500
-       to-transparent sm:my-15"
+      className="my-12 h-px w-full bg-gradient-to-r from-transparent via-neutral-500
+       to-transparent sm:my-16"
     />
   );
 }
@@ -200,7 +200,7 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="mx-auto  min-h-screen w-full max-w-2xl px-4  sm:px-6"
+        className="mx-auto min-h-screen w-full max-w-2xl px-4 pt-8 sm:px-6 "
       >
         {/* Profile */}
         <motion.div variants={item} className="flex items-start gap-1 sm:gap-3">
@@ -307,9 +307,9 @@ export default function Hero() {
         <Divider />
 
         {/* Projects */}
-        <SectionTitle>Project</SectionTitle>
+        <SectionTitle>Projects</SectionTitle>
 
-        <motion.div variants={item} className="grid gap-3 py-4">
+        <motion.div variants={item} className="grid gap-4 py-4 sm:gap-5">
           <ScrollReveal><ProjectCard
             image="/chatapp.png"
             name="Twin"

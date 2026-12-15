@@ -27,16 +27,16 @@ export default function Blogs({ blogs, heading = "Blogs" }: BlogSectionProps) {
   if (!blogs.length) return null;
 
   return (
-    <section id="blogs" className=" w-full max-w-2xl mx-auto ">
+    <section id="blogs" className="w-full">
 
       <motion.div variants={item} className="h-fit w-fit">
         <CornerFrame
       
           size="sm"
-          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A] sm:mb-10 mb-7 sm:mx-7 mx-7"
+          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A]"
           cornerClassName="border-black dark:border-white/50"
         >
-          Blogs
+          {heading}
         </CornerFrame>
       </motion.div>
 
@@ -46,7 +46,7 @@ export default function Blogs({ blogs, heading = "Blogs" }: BlogSectionProps) {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
-        className="flex flex-col gap-3"
+        className="mt-5 flex flex-col gap-2"
       >
         {blogs.map(({ title, link }) => (
           <motion.li key={link} variants={item}>
@@ -54,7 +54,7 @@ export default function Blogs({ blogs, heading = "Blogs" }: BlogSectionProps) {
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center ml-5 hover:text-blue-400 justify-between rounded-sm  px-4 py-3 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900"
+              className="group flex items-center justify-between rounded-sm px-4 py-3 transition-colors hover:text-blue-400 hover:bg-neutral-100 dark:hover:bg-neutral-900"
             >
               <span className="font-medium ">{title}</span>
               <span className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">

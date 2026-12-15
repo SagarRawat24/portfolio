@@ -5,6 +5,7 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 import CopyEmailButton from "./ui/emailcopy";
+import ViewCounter from "./view-counter";
 
 const SOCIALS = {
   github: "https://github.com/your-username",
@@ -48,6 +49,9 @@ export default function Footer() {
           
           
         
+      </div>
+      <div className="mx-auto max-w-2xl px-8 pb-6 sm:px-10">
+        <ViewCounter />
       </div>
     </footer>
   );

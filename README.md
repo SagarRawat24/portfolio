@@ -16,6 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Portfolio view counter
+
+Create an Upstash Redis database and add its REST URL and write-enabled token to `.env.local` (and to your deployment environment):
+
+```env
+UPSTASH_REDIS_REST_URL=https://your-database.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your-token
+```
+
+Restart the server after adding the variables. Keep the token private; do not prefix it with `NEXT_PUBLIC_`. The footer counter counts one visit per browser tab session and displays an unavailable message if Redis is not configured. This is an approximate view count, not bot-resistant analytics.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

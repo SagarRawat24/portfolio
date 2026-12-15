@@ -259,7 +259,7 @@ export default function ProjectCard({
         <TooltipProvider>
             <motion.article
                 className="
-          my-2 flex w-full flex-col gap-3 rounded-sm   shadow-[0_8px_30px_rgb(0,0,0,0.12)] 
+          flex w-full flex-col gap-3 rounded-sm   shadow-[0_8px_30px_rgb(0,0,0,0.12)] 
             dark:shadow-[1px_0_12px_rgba(255,255,255,0.04)]  p-3
            md:dark:border-neutral-800    dark:border-neutral-900
           md:flex-row md:gap-x-3 md:rounded-sm md:border-dashed

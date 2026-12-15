@@ -38,6 +38,33 @@ const WELCOME_LARGE = [
   ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
   ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
 ]
+const VIEWS = [
+  ["101", "101", "101", "101", "010"],
+  ["111", "010", "010", "010", "111"],
+  ["111", "100", "110", "100", "111"],
+  ["101", "101", "111", "111", "101"],
+  ["111", "100", "111", "001", "111"],
+]
+const DIGITS: Record<string, string[]> = {
+  "V": ["101", "101", "101", "101", "010"],
+  "I": ["111", "010", "010", "010", "111"],
+  "S": ["111", "100", "111", "001", "111"],
+  "T": ["111", "010", "010", "010", "010"],
+  "O": ["111", "101", "101", "101", "111"],
+  "R": ["110", "101", "110", "101", "101"],
+  " ": ["000", "000", "000", "000", "000"],
+  "0": ["111", "101", "101", "101", "111"],
+  "1": ["010", "110", "010", "010", "111"],
+  "2": ["111", "001", "111", "100", "111"],
+  "3": ["111", "001", "111", "001", "111"],
+  "4": ["101", "101", "111", "001", "001"],
+  "5": ["111", "100", "111", "001", "111"],
+  "6": ["111", "100", "111", "101", "111"],
+  "7": ["111", "001", "010", "010", "010"],
+  "8": ["111", "101", "111", "101", "111"],
+  "9": ["111", "101", "111", "001", "111"],
+  "-": ["000", "000", "111", "000", "000"],
+}
 
 type Dot = {
   ox: number
@@ -62,7 +89,7 @@ type Ripple = { x: number; y: number; time: number }
  * steps: at this pitch a band holds a few thousand dots, and per-dot
  * arc() calls would not hold a frame budget. Clicking sends a ring.
  */
-export function InteractiveDots({ className }: { className?: string }) {
+export function InteractiveDots({ className, showWelcome = true, label, count }: { className?: string; showWelcome?: boolean; label?: "views"; count?: string }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -81,6 +108,7 @@ export function InteractiveDots({ className }: { className?: string }) {
 
     let width = 0
     let height = 0
+    let dotSpacing = SPACING
     let frame = 0
     let previous = 0
     let elapsed = 0
@@ -131,12 +159,15 @@ export function InteractiveDots({ className }: { className?: string }) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
 
       dots.length = 0
-      const cols = Math.floor(width / SPACING)
-      const rows = Math.floor(height / SPACING)
-      const insetX = (width - (cols - 1) * SPACING) / 2
-      const insetY = (height - (rows - 1) * SPACING) / 2
-      const large = cols >= 41 && rows >= 7
-      const letters = large ? WELCOME_LARGE : WELCOME
+      const countGlyphs = count === undefined ? null : Array.from(count, (digit) => DIGITS[digit] ?? DIGITS["-"])
+      const spacing = countGlyphs ? Math.min(SPACING, width / Math.max(4 * countGlyphs.length, 1)) : label === "views" ? Math.min(SPACING, width / 20) : SPACING
+      dotSpacing = spacing
+      const cols = Math.floor(width / spacing)
+      const rows = Math.floor(height / spacing)
+      const insetX = (width - (cols - 1) * spacing) / 2
+      const insetY = (height - (rows - 1) * spacing) / 2
+      const large = !label && !countGlyphs && cols >= 41 && rows >= 7
+      const letters = countGlyphs ?? (label === "views" ? VIEWS : large ? WELCOME_LARGE : WELCOME)
       const letterWidth = large ? 5 : 3
       const letterHeight = large ? 7 : 5
       const pitch = letterWidth + 1
@@ -144,12 +175,12 @@ export function InteractiveDots({ className }: { className?: string }) {
       const startRow = Math.floor((rows - letterHeight) / 2)
       for (let row = 0; row < rows; row += 1) {
         for (let col = 0; col < cols; col += 1) {
-          const ox = insetX + SPACING * col
-          const oy = insetY + SPACING * row
+          const ox = insetX + spacing * col
+          const oy = insetY + spacing * row
           const letterCol = col - startCol
           const letterRow = row - startRow
           const glyph = letters[Math.floor(letterCol / pitch)]
-          const isLetter = letterCol >= 0 && letterCol % pitch < letterWidth && letterRow >= 0 && letterRow < letterHeight && glyph?.[letterRow]?.[letterCol % pitch] === "1"
+          const isLetter = (showWelcome || label === "views" || countGlyphs !== null) && letterCol >= 0 && letterCol % pitch < letterWidth && letterRow >= 0 && letterRow < letterHeight && glyph?.[letterRow]?.[letterCol % pitch] === "1"
           dots.push({ ox, oy, x: ox, y: oy, vx: 0, vy: 0, glow: 0, isLetter })
         }
       }
@@ -221,9 +252,9 @@ export function InteractiveDots({ className }: { className?: string }) {
         // A slow diagonal wave so the field is never entirely dead.
         const shimmer =
           (Math.sin(0.8 * elapsed + 0.015 * dot.ox + 0.02 * dot.oy) + 1) * 0.04
-        const brightness = Math.min(1, dot.glow + shimmer + (dot.isLetter ? 0.8 : 0))
-        const size = dot.isLetter ? DOT_SIZE * 1.8 : DOT_SIZE
-        ctx.globalAlpha = dot.isLetter ? 1 : Math.min(1, 0.38 + shimmer + 0.5 * dot.glow)
+        const brightness = Math.min(1, dot.glow + shimmer + (dot.isLetter ? (count !== undefined ? 1 : 0.8) : 0))
+        const size = Math.min(dotSpacing * 0.75, dot.isLetter ? DOT_SIZE * 1.8 : DOT_SIZE)
+        ctx.globalAlpha = dot.isLetter ? 1 : Math.min(1, (count !== undefined ? 0.22 : 0.38) + shimmer + 0.5 * dot.glow)
         ctx.drawImage(
           sprites[Math.floor((SPRITE_STEPS - 1) * brightness)],
           dot.x - size / 2,
@@ -321,7 +352,7 @@ export function InteractiveDots({ className }: { className?: string }) {
       host.removeEventListener("pointerleave", onLeave)
       host.removeEventListener("pointercancel", onLeave)
     }
-  }, [])
+  }, [showWelcome, label, count])
 
   return (
     <div ref={hostRef} className={className} aria-hidden="true">

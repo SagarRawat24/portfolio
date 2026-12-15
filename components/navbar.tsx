@@ -39,8 +39,8 @@ export default function Navbar() {
 
     return (
         <>
-            <header className="sticky top-0 z-50 h-16 w-full bg-background/80 backdrop-blur-lg">
-                <div className="mx-auto flex h-full max-w-2xl items-center justify-between px-4 sm:px-6">
+            <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-lg">
+                <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4 sm:px-6">
                     <Link href="/" className="shrink-0">
                         <img
                             src="/Lightban.png"

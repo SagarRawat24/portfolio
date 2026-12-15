@@ -115,13 +115,13 @@ export default function Skills() {
     <section
       id="skills"
       aria-label="Skills"
-      className="mx-auto w-full max-w-5xl px-4 sm:px-6 "
+      className="w-full"
     >
       <motion.div variants={item} className="h-fit w-fit">
         <CornerFrame
           
           size="sm"
-          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A] sm:mb-10 mb-4"
+          className="[--cf-size:6px] [--cf-thickness:2px] [--cf-offset:1px] text-lg text-black dark:text-white bg-[#FFFFFF] dark:bg-[#0A0A0A]"
           cornerClassName="border-black dark:border-white/50"
         >
           Skills
@@ -133,7 +133,7 @@ export default function Skills() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
-        className="mt-6 sm:mt-0"
+        className="mt-5"
       >
         {/* Chips keep their natural width and grow to fill each row, so every
             row spans the full width at any screen size. */}
