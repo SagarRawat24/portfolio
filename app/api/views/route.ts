@@ -11,7 +11,7 @@ async function redisCommand(command: "GET" | "INCR") {
     body: JSON.stringify([command, KEY]),
     cache: "no-store",
   });
-  if (!response.ok) throw new Error("Redis request failed");
+  if (!response.ok) throw new Error(`Redis request failed with status ${response.status}`);
   const data: { result?: string | number | null; error?: string } = await response.json();
   if (data.error) throw new Error("Redis command failed");
   const count = data.result == null ? 0 : Number(data.result);
@@ -22,7 +22,11 @@ async function redisCommand(command: "GET" | "INCR") {
 async function handle(command: "GET" | "INCR") {
   try {
     return Response.json({ views: await redisCommand(command) }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
+  } catch (error) {
+    console.error(
+      "View counter unavailable:",
+      error instanceof Error ? error.message : "Unknown Redis error"
+    );
     return Response.json({ error: "View count unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 }
